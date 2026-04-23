@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Research Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Financial Research <span>Pro</span></h1>
+            <button id="settings-btn" class="icon-btn">⚙️</button>
+        </header>
+
+        <main id="main-view">
+            <div class="input-group">
+                <input type="text" id="company-name" placeholder="Enter company name (e.g. TCS, Apple)...">
+            </div>
+
+            <div class="options-grid">
+                <button class="option-btn" data-type="overview">
+                    <span class="icon">📊</span>
+                    <span class="label">Overview</span>
+                </button>
+                <button class="option-btn" data-type="news">
+                    <span class="icon">📰</span>
+                    <span class="label">Latest News</span>
+                </button>
+                <button class="option-btn" data-type="research">
+                    <span class="icon">🔬</span>
+                    <span class="label">Financial Research</span>
+                </button>
+            </div>
+
+            <div id="status-container" class="hidden">
+                <div class="loader"></div>
+                <p id="status-text">Agent is thinking...</p>
+            </div>
+
+            <div id="result-container" class="hidden">
+                <div class="result-header">
+                    <h3>Result</h3>
+                    <button id="copy-btn">Copy</button>
+                </div>
+                <div id="result-content" class="rich-content"></div>
+            </div>
+
+            <div id="logs-container">
+                <div class="logs-header">
+                    <h4>Agent Logs</h4>
+                    <button id="clear-logs">Clear</button>
+                </div>
+                <div id="logs-content"></div>
+            </div>
+        </main>
+
+        <div id="settings-view" class="hidden">
+            <h3>Settings</h3>
+            <div class="input-group">
+                <label for="gemini-key">Gemini API Key</label>
+                <input type="password" id="gemini-key" placeholder="Enter Gemini API Key">
+            </div>
+            <div class="input-group">
+                <label for="serper-key">Serper API Key</label>
+                <input type="password" id="serper-key" placeholder="Enter Serper API Key">
+            </div>
+            <div class="input-group">
+                <label for="gemini-model">Gemini Model</label>
+                <input type="text" id="gemini-model" value="gemini-2.0-flash">
+            </div>
+            <button id="save-settings" class="primary-btn">Save Settings</button>
+            <button id="back-btn" class="secondary-btn">Back</button>
+        </div>
+    </div>
+
+    <script src="lib/marked.min.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
